@@ -25,6 +25,12 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+
+      - name: Accept SDK licenses fallback
+        run: yes | sdkmanager --licenses
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
