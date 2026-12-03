@@ -11,9 +11,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # 【修复fork子模块ssh拉取失败，原版没有这一行】
       - name: Convert SSH to HTTPS for submodule
-        run: git config --global url."https://github.com/".insteadOf git@github.com:
+        run: git config --global url.'https://github.com/'.insteadOf git@github.com:
 
       - uses: actions/checkout@v4
         with:
